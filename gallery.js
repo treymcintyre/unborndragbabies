@@ -1033,6 +1033,10 @@ const galleryItems = [
     image: "images/EllisDee.gif",
     title: "Ellis Dee"
   }, 
+  {
+    image: "images/CissyFussy.gif",
+    title: "Cissy Fussy"
+  }, 
 ];
 
 const emptyState = document.getElementById("emptyState");
