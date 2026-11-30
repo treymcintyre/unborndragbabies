@@ -1037,6 +1037,10 @@ const galleryItems = [
     image: "images/CissyFussy.gif",
     title: "Cissy Fussy"
   }, 
+  {
+    image: "images/CarrieOnoWaywardson.gif",
+    title: "Carrie Ono Waywardson"
+  }, 
 ];
 
 const emptyState = document.getElementById("emptyState");
