@@ -1041,6 +1041,10 @@ const galleryItems = [
     image: "images/CarrieOnoWaywardson.gif",
     title: "Carrie Ono Waywardson"
   }, 
+  {
+    image: "images/MitsuBitchy.gif",
+    title: "Mitsu Bitchy"
+  }, 
 ];
 
 const emptyState = document.getElementById("emptyState");
