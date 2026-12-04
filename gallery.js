@@ -1045,6 +1045,10 @@ const galleryItems = [
     image: "images/MitsuBitchy.gif",
     title: "Mitsu Bitchy"
   }, 
+  {
+    image: "images/Deluge.gif",
+    title: "Deluge"
+  }, 
 ];
 
 const emptyState = document.getElementById("emptyState");
