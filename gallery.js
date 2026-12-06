@@ -1049,6 +1049,10 @@ const galleryItems = [
     image: "images/Deluge.gif",
     title: "Deluge"
   }, 
+  {
+    image: "images/RoeLAids.gif",
+    title: "Roe L. Aids"
+  }, 
 ];
 
 const emptyState = document.getElementById("emptyState");
