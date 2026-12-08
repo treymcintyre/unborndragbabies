@@ -1053,6 +1053,10 @@ const galleryItems = [
     image: "images/RoeLAids.gif",
     title: "Roe L. Aids"
   }, 
+  {
+    image: "images/TheSherryfier.gif",
+    title: "The Sherryfier"
+  }, 
 ];
 
 const emptyState = document.getElementById("emptyState");
