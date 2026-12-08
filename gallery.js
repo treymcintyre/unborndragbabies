@@ -195,7 +195,7 @@ const galleryItems = [
     title: "Rapunzel Wiig"
   },
   {
-    image: "images/HerdaBlame.png",
+    image: "images/HerdaBlame.gif",
     title: "Herda Blame"
   },
    {
