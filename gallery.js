@@ -1069,6 +1069,10 @@ const galleryItems = [
     image: "images/JanHathaway.png",
     title: "Jan Hathaway"
   }, 
+  {
+    image: "images/PinkPantsdress.gif",
+    title: "Pink Pantsdress"
+  }, 
 ];
 
 const emptyState = document.getElementById("emptyState");
