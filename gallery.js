@@ -1147,4 +1147,29 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") move(1);
 });
 
+// Touch swipe on the portrait: left = next, right = previous.
+// Uses the same move() as the arrows and keys. Listeners are passive
+// and a swipe must be mostly horizontal, so page scrolling is untouched.
+const imageFrame = imageElement.parentElement;
+let swipeStartX = null;
+let swipeStartY = null;
+
+imageFrame.addEventListener("touchstart", (event) => {
+  const touch = event.changedTouches[0];
+  swipeStartX = touch.clientX;
+  swipeStartY = touch.clientY;
+}, { passive: true });
+
+imageFrame.addEventListener("touchend", (event) => {
+  if (swipeStartX === null) return;
+  const touch = event.changedTouches[0];
+  const deltaX = touch.clientX - swipeStartX;
+  const deltaY = touch.clientY - swipeStartY;
+  swipeStartX = null;
+  swipeStartY = null;
+  if (Math.abs(deltaX) < 40) return;
+  if (Math.abs(deltaX) <= Math.abs(deltaY)) return;
+  move(deltaX < 0 ? 1 : -1);
+}, { passive: true });
+
 showImage();
