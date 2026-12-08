@@ -199,7 +199,7 @@ const galleryItems = [
     title: "Herda Blame"
   },
    {
-    image: "images/PerryMenopause.png",
+    image: "images/PerryMenopause.gif",
     title: "Perry Menopause"
   },
    {
