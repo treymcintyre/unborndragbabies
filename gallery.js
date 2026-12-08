@@ -243,7 +243,7 @@ const galleryItems = [
     title: "Arabica Beans"
   },
   {
-    image: "images/NicoletteMipeoplego.png",
+    image: "images/NicoletteMipeoplego.gif",
     title: "Nicolette Mipeoplego"
   },
    {
