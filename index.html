@@ -350,12 +350,13 @@
       }
 
       .gallery {
-        grid-template-columns: var(--arrow-width) minmax(0, 1fr) var(--arrow-width);
+        grid-template-columns: minmax(0, 1fr);
         gap: 5px;
       }
 
+      /* No arrows on mobile — swipe navigates, the frame takes the width. */
       .nav-button {
-        width: 100%;
+        display: none;
       }
 
       figcaption {
