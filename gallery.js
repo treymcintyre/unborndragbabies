@@ -1121,6 +1121,9 @@ function showImage() {
   galleryView.hidden = false;
 
   const item = galleryItems[currentIndex];
+  queuedIndex = currentIndex;
+  imageElement.style.transition = "none";
+  imageElement.style.transform = "";
   imageElement.src = item.image;
   imageElement.alt = item.title;
   titleElement.textContent = item.title;
@@ -1131,12 +1134,85 @@ function showImage() {
   nextButton.disabled = galleryItems.length < 2;
 
   fitTitle();
+  loadImage(item.image);
+  preloadNeighbors();
+}
+
+// --- Slide transitions with a "Sickening?" loading panel ---
+// The panel sits in the portrait opening underneath the photo.
+// Navigating slides the current photo out sideways (under the frame),
+// which reveals the panel while the next GIF loads; the new photo
+// slides in — and only then do the name plaque and counter update,
+// so the name and the face never disagree.
+
+const SLIDE_MS = 350;
+const loadedSrcs = new Set();
+const loadPromises = new Map();
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function loadImage(src) {
+  if (loadedSrcs.has(src)) return Promise.resolve(true);
+  if (loadPromises.has(src)) return loadPromises.get(src);
+  const promise = new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => { loadedSrcs.add(src); resolve(true); };
+    img.onerror = () => resolve(false);
+    img.src = src;
+  });
+  loadPromises.set(src, promise);
+  return promise;
+}
+
+function preloadNeighbors() {
+  if (galleryItems.length < 2) return;
+  const count = galleryItems.length;
+  loadImage(galleryItems[(currentIndex + 1) % count].image);
+  loadImage(galleryItems[(currentIndex - 1 + count) % count].image);
+}
+
+let queuedIndex = 0;
+let navSeq = 0;
+
+function navigateTo(targetIndex, direction) {
+  const item = galleryItems[targetIndex];
+  const seq = ++navSeq;
+  const outShift = direction > 0 ? "-130%" : "130%";
+  const inShift = direction > 0 ? "130%" : "-130%";
+
+  // Slide the current photo out; the panel underneath is revealed.
+  imageElement.style.transition = `transform ${SLIDE_MS}ms ease`;
+  imageElement.style.transform = `translateX(${outShift})`;
+
+  // Swap only when the new GIF has loaded AND the slide-out finished.
+  Promise.all([loadImage(item.image), wait(SLIDE_MS)]).then(() => {
+    if (seq !== navSeq) return; // a newer navigation wins
+
+    imageElement.style.transition = "none";
+    imageElement.src = item.image;
+    imageElement.alt = item.title;
+    imageElement.style.transform = `translateX(${inShift})`;
+
+    // Name, description and counter change as the new photo appears.
+    currentIndex = targetIndex;
+    titleElement.textContent = item.title;
+    descriptionElement.textContent = item.description || "";
+    counterElement.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+    fitTitle();
+
+    // Reflow, then slide the new photo in.
+    void imageElement.offsetWidth;
+    imageElement.style.transition = `transform ${SLIDE_MS}ms ease`;
+    imageElement.style.transform = "";
+
+    preloadNeighbors();
+  });
 }
 
 function move(direction) {
   if (galleryItems.length < 2) return;
-  currentIndex = (currentIndex + direction + galleryItems.length) % galleryItems.length;
-  showImage();
+  queuedIndex = (queuedIndex + direction + galleryItems.length) % galleryItems.length;
+  navigateTo(queuedIndex, direction);
 }
 
 previousButton.addEventListener("click", () => move(-1));
