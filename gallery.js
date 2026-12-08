@@ -1061,6 +1061,10 @@ const galleryItems = [
     image: "images/SydneyPeenie.gif",
     title: "Sydney Peenie"
   }, 
+  {
+    image: "images/IndeNeverforget.gif",
+    title: "Inde Neverforget"
+  }, 
 ];
 
 const emptyState = document.getElementById("emptyState");
