@@ -259,7 +259,7 @@ const galleryItems = [
     title: "Lou Puss"
   },
    {
-    image: "images/Mild.png",
+    image: "images/Mild.gif",
     title: "Mild"
   },
      {
