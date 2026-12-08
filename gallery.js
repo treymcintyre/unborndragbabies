@@ -1065,6 +1065,10 @@ const galleryItems = [
     image: "images/IndeNeverforget.gif",
     title: "Inde Neverforget"
   }, 
+  {
+    image: "images/JanHathaway.png",
+    title: "Jan Hathaway"
+  }, 
 ];
 
 const emptyState = document.getElementById("emptyState");
