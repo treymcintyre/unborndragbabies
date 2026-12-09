@@ -1342,6 +1342,13 @@ const heartCountElement = document.getElementById("heartCount");
 const HEART_API_BASE = "https://abacus.jasoncameron.dev";
 const HEART_NAMESPACE = "unborndragbabies-hearts";
 const heartCounts = new Map();
+// Indexes whose stored count came from an ERROR response (after
+// retries) rather than a real backend value. Such a count is only a
+// provisional placeholder 0: the queen is refetched every time she
+// is displayed, and the placeholder is discarded the moment a real
+// value lands — one flaky error can never pin a queen at 0.
+const provisionalHeartCounts = new Set();
+const HEART_FETCH_RETRY_DELAYS = [600, 1500];
 
 let heartedQueens = new Set();
 try {
@@ -1377,14 +1384,16 @@ function renderHeartBadge() {
 // would visibly tick the badge number down.
 function recordHeartCount(index, value) {
   if (typeof value !== "number" || Number.isNaN(value)) return;
+  provisionalHeartCounts.delete(index); // a real value settles the count
   const seen = heartCounts.get(index);
   heartCounts.set(index, typeof seen === "number" ? Math.max(seen, value) : value);
 }
 
-function fetchHeartCount(index) {
+function fetchHeartCount(index, attempt = 0) {
   // Always fetch fresh when a queen is displayed — never serve the
-  // session cache alone. updateHearts() renders the cached value
-  // immediately; this fetch may only move the badge UP from there.
+  // session cache alone (a provisional error-derived 0 least of
+  // all). updateHearts() renders the cached value immediately; this
+  // fetch may only move the badge UP from there.
   fetch(`${HEART_API_BASE}/get/${HEART_NAMESPACE}/${heartKey(index)}`)
     .then((response) => response.json())
     .then((data) => {
@@ -1392,9 +1401,32 @@ function fetchHeartCount(index) {
       // already on screen; a late answer for a queen who is no longer
       // displayed is dropped entirely so it can never move the badge.
       if (index !== currentIndex) return;
-      // A queen nobody has hearted yet has no counter; Abacus answers
-      // with an error object instead of a value — that means zero.
-      recordHeartCount(index, data && typeof data.value === "number" ? data.value : 0);
+      if (data && typeof data.value === "number") {
+        recordHeartCount(index, data.value);
+        renderHeartBadge();
+        return;
+      }
+      // No numeric value — an error object. Abacus answers "Key not
+      // found" both for a queen who genuinely has no counter AND,
+      // intermittently, for one who does (a cold/flaky read), so a
+      // single error must never be taken as zero: retry twice first.
+      if (attempt < HEART_FETCH_RETRY_DELAYS.length) {
+        setTimeout(
+          () => fetchHeartCount(index, attempt + 1),
+          HEART_FETCH_RETRY_DELAYS[attempt]
+        );
+        return;
+      }
+      // Retries exhausted: accept 0, but only as a PROVISIONAL value.
+      // It fills the badge for now (the monotonic rule still governs
+      // what is shown — an already-seen higher number never drops),
+      // and because it is provisional this queen is refetched on
+      // every later display, so the 0 self-heals upward the moment
+      // the backend returns her real total.
+      if (!heartCounts.has(index)) {
+        heartCounts.set(index, 0);
+        provisionalHeartCounts.add(index);
+      }
       renderHeartBadge();
     })
     .catch(() => { /* backend unreachable — badge shows just the heart */ });
