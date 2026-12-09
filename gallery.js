@@ -1084,6 +1084,7 @@ const counterElement = document.getElementById("counter");
 const previousButton = document.getElementById("previous");
 const nextButton = document.getElementById("next");
 const skipInput = document.getElementById("skipInput");
+const skipGoButton = document.getElementById("skipGo");
 
 let currentIndex = 0;
 
@@ -1278,6 +1279,15 @@ skipInput.addEventListener("keydown", (event) => {
     skipToQueen();
   }
 });
+
+// Phones have no Enter key on the numeric keypad, so the GO button
+// commits the same jump. It calls skipToQueen() directly; no
+// blur-commit is used, so tapping GO can't double-fire the jump.
+if (skipGoButton) {
+  skipGoButton.addEventListener("click", () => {
+    skipToQueen();
+  });
+}
 
 skipInput.addEventListener("animationend", () => {
   skipInput.classList.remove("shake");

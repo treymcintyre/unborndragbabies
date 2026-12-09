@@ -358,6 +358,25 @@
       outline-offset: 2px;
     }
 
+    .skip-control button {
+      padding: 6px 10px;
+      color: var(--gold-light);
+      background: var(--purple-deep);
+      border: 1px solid rgba(217,182,109,.78);
+      border-radius: 3px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .skip-control button:focus-visible {
+      outline: 2px solid rgba(255,255,255,.75);
+      outline-offset: 2px;
+    }
+
     .skip-control input.shake {
       animation: skipShake .3s ease;
     }
@@ -641,6 +660,7 @@
               autocomplete="off"
               aria-label="Skip to queen number"
             >
+            <button type="button" id="skipGo">Go</button>
           </div>
 
           <figcaption>
