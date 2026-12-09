@@ -1083,6 +1083,7 @@ const descriptionElement = document.getElementById("galleryDescription");
 const counterElement = document.getElementById("counter");
 const previousButton = document.getElementById("previous");
 const nextButton = document.getElementById("next");
+const skipInput = document.getElementById("skipInput");
 
 let currentIndex = 0;
 
@@ -1238,7 +1239,50 @@ function move(direction) {
 previousButton.addEventListener("click", () => move(-1));
 nextButton.addEventListener("click", () => move(1));
 
+// Skip straight to a queen by her number (1..galleryItems.length),
+// as shown in the counter. Goes through navigateTo like every other
+// navigation, so the slide, loading panel, plaque and counter all
+// update the same way; queuedIndex is synced first so the arrows
+// and swipes continue from the queen we land on.
+function rejectSkip() {
+  skipInput.classList.remove("shake");
+  void skipInput.offsetWidth;
+  skipInput.classList.add("shake");
+}
+
+function skipToQueen() {
+  const value = skipInput.value.trim();
+  if (!/^\d+$/.test(value)) {
+    rejectSkip();
+    return;
+  }
+  const number = parseInt(value, 10);
+  if (number < 1 || number > galleryItems.length) {
+    rejectSkip();
+    return;
+  }
+  const target = number - 1;
+  skipInput.value = "";
+  skipInput.blur();
+  if (target === queuedIndex) return;
+  const direction = target > queuedIndex ? 1 : -1;
+  queuedIndex = target;
+  navigateTo(target, direction);
+}
+
+skipInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    skipToQueen();
+  }
+});
+
+skipInput.addEventListener("animationend", () => {
+  skipInput.classList.remove("shake");
+});
+
 document.addEventListener("keydown", (event) => {
+  if (event.target === skipInput) return;
   if (event.key === "ArrowLeft") move(-1);
   if (event.key === "ArrowRight") move(1);
 });

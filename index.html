@@ -247,6 +247,55 @@
       letter-spacing: .12em;
     }
 
+    /* SKIP-TO-A-QUEEN CONTROL */
+
+    .skip-control {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .skip-control label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .skip-control input {
+      width: 58px;
+      padding: 5px 6px;
+      color: var(--gold-light);
+      background: var(--purple-deep);
+      border: 1px solid rgba(217,182,109,.78);
+      border-radius: 3px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .skip-control input::placeholder {
+      color: var(--gold);
+      opacity: .85;
+    }
+
+    .skip-control input:focus-visible {
+      outline: 2px solid rgba(255,255,255,.75);
+      outline-offset: 2px;
+    }
+
+    .skip-control input.shake {
+      animation: skipShake .3s ease;
+    }
+
+    @keyframes skipShake {
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
     /* COMPACT PLANNED PARENTHOOD DONATION BANNER */
 
     .donation-banner {
@@ -503,6 +552,19 @@
               <h1 class="artwork-title" id="galleryTitle"></h1>
             </div>
 
+          </div>
+
+          <div class="skip-control">
+            <label for="skipInput">Skip</label>
+            <input
+              id="skipInput"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              placeholder="#"
+              autocomplete="off"
+              aria-label="Skip to queen number"
+            >
           </div>
 
           <figcaption>
