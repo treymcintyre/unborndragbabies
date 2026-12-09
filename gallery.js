@@ -1243,28 +1243,55 @@ previousButton.addEventListener("click", () => move(-1));
 nextButton.addEventListener("click", () => move(1));
 
 // Skip straight to a queen by her number (1..galleryItems.length),
-// as shown in the counter. Goes through navigateTo like every other
-// navigation, so the slide, loading panel, plaque and counter all
-// update the same way; queuedIndex is synced first so the arrows
-// and swipes continue from the queen we land on.
+// as shown in the counter, or by a partial spelling of her name.
+// Goes through navigateTo like every other navigation, so the
+// slide, loading panel, plaque and counter all update the same
+// way; queuedIndex is synced first so the arrows and swipes
+// continue from the queen we land on.
 function rejectSkip() {
   skipInput.classList.remove("shake");
   void skipInput.offsetWidth;
   skipInput.classList.add("shake");
 }
 
+// Name matching ignores case, punctuation and spacing, so
+// "dflores", "d flores" and "D'Flores" all find D'Flores Yohrs.
+function skipNameKey(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+// First queen whose name starts with the typed text wins; if no
+// name starts with it, the first name containing it anywhere wins.
+// Needs at least 2 characters; -1 means no match.
+function findQueenByName(value) {
+  const needle = skipNameKey(value);
+  if (needle.length < 2) return -1;
+  let contains = -1;
+  for (let i = 0; i < galleryItems.length; i++) {
+    const title = skipNameKey(galleryItems[i].title);
+    if (title.startsWith(needle)) return i;
+    if (contains === -1 && title.includes(needle)) contains = i;
+  }
+  return contains;
+}
+
 function skipToQueen() {
   const value = skipInput.value.trim();
-  if (!/^\d+$/.test(value)) {
-    rejectSkip();
-    return;
+  let target;
+  if (/^#?\d+$/.test(value)) {
+    const number = parseInt(value.replace(/^#/, ""), 10);
+    if (number < 1 || number > galleryItems.length) {
+      rejectSkip();
+      return;
+    }
+    target = number - 1;
+  } else {
+    target = findQueenByName(value);
+    if (target === -1) {
+      rejectSkip();
+      return;
+    }
   }
-  const number = parseInt(value, 10);
-  if (number < 1 || number > galleryItems.length) {
-    rejectSkip();
-    return;
-  }
-  const target = number - 1;
   skipInput.value = "";
   skipInput.blur();
   if (target === queuedIndex) return;
