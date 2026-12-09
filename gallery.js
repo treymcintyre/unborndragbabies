@@ -1332,7 +1332,10 @@ imageFrame.addEventListener("touchend", (event) => {
 // straddles the portrait's top-right corner. One counted heart per
 // visitor per queen, remembered in localStorage; hearting again just
 // replays the burst. Backend failures never break the slideshow:
-// the badge simply shows the heart with no number.
+// the badge simply shows the heart with no number. Display rule: a
+// queen's number, once shown in a session, NEVER goes down — the
+// session cache is monotonic and every display settles on the
+// freshest (highest) value seen.
 
 const heartBadge = document.getElementById("heartBadge");
 const heartCountElement = document.getElementById("heartCount");
@@ -1368,18 +1371,31 @@ function renderHeartBadge() {
   heartBadge.classList.toggle("hearted", heartedQueens.has(currentIndex));
 }
 
+// Fold a value into the session cache MONOTONICALLY: the stored
+// count for a queen can only ever rise. Backend reads can land out
+// of order or momentarily stale; without this, a late lower value
+// would visibly tick the badge number down.
+function recordHeartCount(index, value) {
+  if (typeof value !== "number" || Number.isNaN(value)) return;
+  const seen = heartCounts.get(index);
+  heartCounts.set(index, typeof seen === "number" ? Math.max(seen, value) : value);
+}
+
 function fetchHeartCount(index) {
-  if (heartCounts.has(index)) {
-    if (index === currentIndex) renderHeartBadge();
-    return;
-  }
+  // Always fetch fresh when a queen is displayed — never serve the
+  // session cache alone. updateHearts() renders the cached value
+  // immediately; this fetch may only move the badge UP from there.
   fetch(`${HEART_API_BASE}/get/${HEART_NAMESPACE}/${heartKey(index)}`)
     .then((response) => response.json())
     .then((data) => {
+      // Rapid flipping can resolve this fetch after another queen is
+      // already on screen; a late answer for a queen who is no longer
+      // displayed is dropped entirely so it can never move the badge.
+      if (index !== currentIndex) return;
       // A queen nobody has hearted yet has no counter; Abacus answers
       // with an error object instead of a value — that means zero.
-      heartCounts.set(index, data && typeof data.value === "number" ? data.value : 0);
-      if (index === currentIndex) renderHeartBadge();
+      recordHeartCount(index, data && typeof data.value === "number" ? data.value : 0);
+      renderHeartBadge();
     })
     .catch(() => { /* backend unreachable — badge shows just the heart */ });
 }
@@ -1409,7 +1425,7 @@ function heartQueen(clientX, clientY) {
   heartedQueens.add(index);
   saveHeartedQueens();
   if (typeof heartCounts.get(index) === "number") {
-    heartCounts.set(index, heartCounts.get(index) + 1);
+    recordHeartCount(index, heartCounts.get(index) + 1);
   }
   renderHeartBadge();
 
@@ -1417,7 +1433,10 @@ function heartQueen(clientX, clientY) {
     .then((response) => response.json())
     .then((data) => {
       if (data && typeof data.value === "number") {
-        heartCounts.set(index, data.value);
+        // The /hit total is authoritative, but it still folds in
+        // monotonically — it can confirm or raise the optimistic +1,
+        // never lower what the badge already showed.
+        recordHeartCount(index, data.value);
         if (index === currentIndex) renderHeartBadge();
       }
     })
