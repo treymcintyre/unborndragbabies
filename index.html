@@ -179,6 +179,77 @@
       text-transform: uppercase;
     }
 
+    /* HEART SCORE BADGE — a pink heart straddling the top-right
+       corner of the portrait opening, total inside it. It floats
+       above the photo and never intercepts taps (pointer-events:
+       none), so double-click / double-tap on the frame still land. */
+
+    .image-frame {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .heart-badge {
+      position: absolute;
+      left: 80.8%;
+      top: 15.9%;
+      width: clamp(54px, 11.5vw, 74px);
+      aspect-ratio: 32 / 29;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      pointer-events: none;
+      filter: saturate(.45) brightness(1.12);
+      transition: filter .25s ease;
+    }
+
+    .heart-badge svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: #ff5c93;
+      filter: drop-shadow(0 3px 6px rgba(25, 8, 39, .45));
+      transition: fill .25s ease, filter .25s ease;
+    }
+
+    .heart-badge.hearted {
+      filter: saturate(1.3) brightness(1);
+    }
+
+    .heart-badge.hearted svg {
+      fill: #ff2e7e;
+      filter: drop-shadow(0 0 10px rgba(255, 46, 126, .8));
+    }
+
+    .heart-count {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: bold;
+      font-size: 20px;
+      line-height: 1;
+      text-shadow: 0 1px 3px rgba(120, 10, 60, .55);
+    }
+
+    /* FLOATING HEART BURST — feedback for a heart tap */
+
+    .heart-burst {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+      font-size: 34px;
+      line-height: 1;
+      animation: heartFloat .9s ease-out forwards;
+    }
+
+    @keyframes heartFloat {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+      15% { opacity: 1; transform: translate(-50%, -62%) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -195%) scale(1); }
+    }
+
     /* DESCRIPTION */
 
     figcaption {
@@ -550,6 +621,11 @@
 
             <div class="name-plaque">
               <h1 class="artwork-title" id="galleryTitle"></h1>
+            </div>
+
+            <div class="heart-badge" id="heartBadge" aria-hidden="true">
+              <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28.5C7.5 21.5 0 16.3 0 9.6 0 4.3 3.9.5 8.6.5c3 0 5.8 1.6 7.4 4.2C17.6 2.1 20.4.5 23.4.5 28.1.5 32 4.3 32 9.6c0 6.7-7.5 11.9-16 18.9z"/></svg>
+              <span class="heart-count" id="heartCount"></span>
             </div>
 
           </div>

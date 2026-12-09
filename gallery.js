@@ -1150,6 +1150,7 @@ function showImage() {
   titleElement.textContent = item.title;
   descriptionElement.textContent = item.description || "";
   counterElement.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+  updateHearts();
 
   previousButton.disabled = galleryItems.length < 2;
   nextButton.disabled = galleryItems.length < 2;
@@ -1219,6 +1220,7 @@ function navigateTo(targetIndex, direction) {
     titleElement.textContent = item.title;
     descriptionElement.textContent = item.description || "";
     counterElement.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+    updateHearts();
     fitTitle();
 
     // Reflow, then slide the new photo in.
@@ -1310,6 +1312,150 @@ imageFrame.addEventListener("touchend", (event) => {
   if (Math.abs(deltaX) < 40) return;
   if (Math.abs(deltaX) <= Math.abs(deltaY)) return;
   move(deltaX < 0 ? 1 : -1);
+}, { passive: true });
+
+// --- Global heart scores (Abacus counter API) ---
+// Double-click (mouse) or double-tap (touch) a queen's portrait to
+// heart her. Totals are GLOBAL — one counter per queen on the Abacus
+// service, keyed by her 1-based gallery number (q001, q002, ...) —
+// so every visitor sees the same score in the heart badge that
+// straddles the portrait's top-right corner. One counted heart per
+// visitor per queen, remembered in localStorage; hearting again just
+// replays the burst. Backend failures never break the slideshow:
+// the badge simply shows the heart with no number.
+
+const heartBadge = document.getElementById("heartBadge");
+const heartCountElement = document.getElementById("heartCount");
+const HEART_API_BASE = "https://abacus.jasoncameron.dev";
+const HEART_NAMESPACE = "unborndragbabies-hearts";
+const heartCounts = new Map();
+
+let heartedQueens = new Set();
+try {
+  heartedQueens = new Set(JSON.parse(localStorage.getItem("udb-hearted") || "[]"));
+} catch (error) {
+  heartedQueens = new Set();
+}
+
+imageElement.draggable = false;
+
+function heartKey(index) {
+  return "q" + String(index + 1).padStart(3, "0");
+}
+
+function saveHeartedQueens() {
+  try {
+    localStorage.setItem("udb-hearted", JSON.stringify([...heartedQueens]));
+  } catch (error) { /* storage unavailable — the heart still counted */ }
+}
+
+function renderHeartBadge() {
+  const count = heartCounts.get(currentIndex);
+  heartCountElement.textContent = typeof count === "number" ? String(count) : "";
+  const digits = heartCountElement.textContent.length;
+  heartCountElement.style.fontSize =
+    digits <= 1 ? "20px" : digits === 2 ? "17px" : digits === 3 ? "14px" : "11px";
+  heartBadge.classList.toggle("hearted", heartedQueens.has(currentIndex));
+}
+
+function fetchHeartCount(index) {
+  if (heartCounts.has(index)) {
+    if (index === currentIndex) renderHeartBadge();
+    return;
+  }
+  fetch(`${HEART_API_BASE}/get/${HEART_NAMESPACE}/${heartKey(index)}`)
+    .then((response) => response.json())
+    .then((data) => {
+      // A queen nobody has hearted yet has no counter; Abacus answers
+      // with an error object instead of a value — that means zero.
+      heartCounts.set(index, data && typeof data.value === "number" ? data.value : 0);
+      if (index === currentIndex) renderHeartBadge();
+    })
+    .catch(() => { /* backend unreachable — badge shows just the heart */ });
+}
+
+function updateHearts() {
+  renderHeartBadge();
+  fetchHeartCount(currentIndex);
+}
+
+function heartBurst(clientX, clientY) {
+  const rect = imageFrame.getBoundingClientRect();
+  const burst = document.createElement("span");
+  burst.className = "heart-burst";
+  burst.textContent = "🩷";
+  burst.style.left = `${clientX - rect.left}px`;
+  burst.style.top = `${clientY - rect.top}px`;
+  imageFrame.appendChild(burst);
+  burst.addEventListener("animationend", () => burst.remove());
+  setTimeout(() => burst.remove(), 1200);
+}
+
+function heartQueen(clientX, clientY) {
+  heartBurst(clientX, clientY);
+  const index = currentIndex;
+  if (heartedQueens.has(index)) return; // burst only — never counted twice
+
+  heartedQueens.add(index);
+  saveHeartedQueens();
+  if (typeof heartCounts.get(index) === "number") {
+    heartCounts.set(index, heartCounts.get(index) + 1);
+  }
+  renderHeartBadge();
+
+  fetch(`${HEART_API_BASE}/hit/${HEART_NAMESPACE}/${heartKey(index)}`)
+    .then((response) => response.json())
+    .then((data) => {
+      if (data && typeof data.value === "number") {
+        heartCounts.set(index, data.value);
+        if (index === currentIndex) renderHeartBadge();
+      }
+    })
+    .catch(() => { /* the optimistic +1 stands for this visit */ });
+}
+
+imageFrame.addEventListener("dblclick", (event) => {
+  event.preventDefault();
+  heartQueen(event.clientX, event.clientY);
+});
+
+// Double-tap on touch screens: two quick taps that barely move.
+// Tracked separately from the swipe listeners above — a swipe moves
+// too far to ever register as a tap, so the two never fight.
+let tapStartX = null;
+let tapStartY = null;
+let lastTapTime = 0;
+let lastTapX = 0;
+let lastTapY = 0;
+
+imageFrame.addEventListener("touchstart", (event) => {
+  const touch = event.changedTouches[0];
+  tapStartX = touch.clientX;
+  tapStartY = touch.clientY;
+}, { passive: true });
+
+imageFrame.addEventListener("touchend", (event) => {
+  if (tapStartX === null) return;
+  const touch = event.changedTouches[0];
+  const moved = Math.hypot(touch.clientX - tapStartX, touch.clientY - tapStartY);
+  tapStartX = null;
+  tapStartY = null;
+  if (moved > 12) { // a swipe or scroll, not a tap
+    lastTapTime = 0;
+    return;
+  }
+  const now = Date.now();
+  const isDoubleTap =
+    now - lastTapTime < 350 &&
+    Math.hypot(touch.clientX - lastTapX, touch.clientY - lastTapY) < 48;
+  if (isDoubleTap) {
+    lastTapTime = 0;
+    heartQueen(touch.clientX, touch.clientY);
+  } else {
+    lastTapTime = now;
+    lastTapX = touch.clientX;
+    lastTapY = touch.clientY;
+  }
 }, { passive: true });
 
 showImage();
