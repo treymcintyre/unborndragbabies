@@ -394,20 +394,33 @@
     }
 
     .all-queens-link a {
-      color: var(--gold);
+      display: inline-block;
+      padding: 10px 22px;
+      color: var(--gold-light);
+      background: var(--purple-deep);
+      border: 1px solid var(--gold);
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.35);
       font-family: Georgia, "Times New Roman", serif;
       font-size: 13px;
-      letter-spacing: .14em;
+      font-weight: bold;
+      letter-spacing: .16em;
       text-transform: uppercase;
       text-decoration: none;
-      border-bottom: 1px solid rgba(217,182,109,.5);
-      padding-bottom: 2px;
+      cursor: pointer;
     }
 
     .all-queens-link a:hover,
     .all-queens-link a:focus-visible {
       color: var(--gold-light);
-      border-bottom-color: var(--gold-light);
+      background: var(--purple);
+      border-color: var(--gold-light);
+    }
+
+    .all-queens-link a:active {
+      background: var(--purple);
+      box-shadow: 0 1px 3px rgba(0,0,0,.35);
+      transform: translateY(1px);
     }
 
     /* COMPACT PLANNED PARENTHOOD DONATION BANNER */
