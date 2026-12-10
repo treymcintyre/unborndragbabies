@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All the Queens — Unborn Drag Babies</title>
+<style>
+  :root {
+    --purple: #51247b;
+    --purple-deep: #351650;
+    --text: #fff;
+    --muted: #e3d6ed;
+    --gold: #d9b66d;
+    --gold-light: #f0d99e;
+    --heart-red: #ff3b5c;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    min-height: 100%;
+    background: var(--purple);
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 28px 20px 56px;
+    color: var(--text);
+    background: var(--purple);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  main {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+  }
+
+  .back-link {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(217,182,109,.5);
+    padding-bottom: 2px;
+  }
+
+  .back-link:hover,
+  .back-link:focus-visible {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold-light);
+  }
+
+  h1 {
+    margin: 26px 0 6px;
+    color: var(--gold-light);
+    font-size: clamp(30px, 6vw, 46px);
+    font-weight: normal;
+    letter-spacing: .04em;
+    text-align: center;
+  }
+
+  .progress {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .legend {
+    margin: 0 0 30px;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .legend svg {
+    width: 13px;
+    height: 12px;
+    vertical-align: -1px;
+  }
+
+  .queen-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    column-count: 1;
+    column-gap: 44px;
+  }
+
+  @media (min-width: 640px) {
+    .queen-list { column-count: 2; }
+  }
+
+  @media (min-width: 1024px) {
+    .queen-list { column-count: 3; }
+  }
+
+  .queen-list li {
+    break-inside: avoid;
+    border-bottom: 1px solid rgba(227,214,237,.14);
+  }
+
+  .queen-list a {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 4px;
+    color: var(--text);
+    font-size: 16.5px;
+    text-decoration: none;
+  }
+
+  .queen-list a:hover,
+  .queen-list a:focus-visible {
+    color: var(--gold-light);
+  }
+
+  .heart-slot {
+    flex: 0 0 20px;
+    width: 20px;
+    text-align: center;
+  }
+
+  .heart-slot svg {
+    width: 16px;
+    height: 15px;
+    vertical-align: -2px;
+  }
+
+  .queen-number {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 12.5px;
+    min-width: 2.2em;
+    text-align: right;
+  }
+
+  .hearted .queen-name {
+    color: var(--gold-light);
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="index.html">← Back to the queens</a>
+
+  <h1>✦ All the Queens ✦</h1>
+  <p class="progress" id="progress"></p>
+  <p class="legend" id="legend"></p>
+
+  <ol class="queen-list" id="queenList"></ol>
+</main>
+
+<script src="queens.js"></script>
+<script>
+  // The markers are THIS visitor's own trail, read from the same
+  // localStorage the slideshow writes: "udb-viewed" (seen on screen)
+  // and "udb-hearted" (double-tapped a heart). This page only reads —
+  // browsing the list never marks a queen as seen.
+  function readIndexSet(key) {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(key) || "[]"));
+    } catch (error) {
+      return new Set();
+    }
+  }
+
+  var heartedQueens = readIndexSet("udb-hearted");
+  var viewedQueens = readIndexSet("udb-viewed");
+
+  var HEART_PATH = "M16 28.5C7.5 21.5 0 16.3 0 9.6 0 4.3 3.9.5 8.6.5c3 0 5.8 1.6 7.4 4.2C17.6 2.1 20.4.5 23.4.5 28.1.5 32 4.3 32 9.6c0 6.7-7.5 11.9-16 18.9z";
+
+  function heartSvg(kind) {
+    if (kind === "hearted") {
+      return '<svg viewBox="0 0 32 29" aria-hidden="true"><path d="' + HEART_PATH + '" fill="#ff3b5c"/></svg>';
+    }
+    if (kind === "viewed") {
+      return '<svg viewBox="0 0 32 29" aria-hidden="true"><path d="' + HEART_PATH + '" fill="none" stroke="#e3d6ed" stroke-width="2.4"/></svg>';
+    }
+    return "";
+  }
+
+  // hearted wins over viewed: a hearted queen was necessarily seen.
+  function markerKind(index) {
+    if (heartedQueens.has(index)) return "hearted";
+    if (viewedQueens.has(index)) return "viewed";
+    return "new";
+  }
+
+  var listElement = document.getElementById("queenList");
+  var seenCount = 0;
+
+  galleryItems.forEach(function (item, index) {
+    var kind = markerKind(index);
+    if (kind !== "new") seenCount += 1;
+
+    var li = document.createElement("li");
+    if (kind === "hearted") li.className = "hearted";
+
+    var link = document.createElement("a");
+    link.href = "index.html?q=" + (index + 1);
+
+    var slot = document.createElement("span");
+    slot.className = "heart-slot";
+    slot.innerHTML = heartSvg(kind);
+
+    var number = document.createElement("span");
+    number.className = "queen-number";
+    number.textContent = (index + 1) + ".";
+
+    var name = document.createElement("span");
+    name.className = "queen-name";
+    name.textContent = item.title;
+
+    link.appendChild(slot);
+    link.appendChild(number);
+    link.appendChild(name);
+    li.appendChild(link);
+    listElement.appendChild(li);
+  });
+
+  document.getElementById("progress").textContent =
+    "You've seen " + seenCount + " of " + galleryItems.length +
+    " queens · " + heartedQueens.size + " loved";
+
+  document.getElementById("legend").innerHTML =
+    heartSvg("hearted") + " = you've loved her · " +
+    heartSvg("viewed") + " = you've seen her. " +
+    "Double-tap a queen in the slideshow to love her.";
+</script>
+<script data-goatcounter="https://unborndragbabies.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -386,6 +386,30 @@
       75% { transform: translateX(4px); }
     }
 
+    /* LINK TO THE NAMES PAGE */
+
+    .all-queens-link {
+      margin: 10px 0 0;
+      text-align: center;
+    }
+
+    .all-queens-link a {
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(217,182,109,.5);
+      padding-bottom: 2px;
+    }
+
+    .all-queens-link a:hover,
+    .all-queens-link a:focus-visible {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold-light);
+    }
+
     /* COMPACT PLANNED PARENTHOOD DONATION BANNER */
 
     .donation-banner {
@@ -661,6 +685,8 @@
             <button type="button" id="skipGo">Go</button>
           </div>
 
+          <p class="all-queens-link"><a href="names.html">✦ All the Queens ✦</a></p>
+
           <figcaption>
             <p
               class="artwork-description"
@@ -710,6 +736,7 @@
 
   </main>
 
+  <script src="queens.js"></script>
   <script src="gallery.js"></script>
   <script data-goatcounter="https://unborndragbabies.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
