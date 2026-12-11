@@ -23,8 +23,9 @@
     background: var(--wall);
   }
 
-  /* PURPLE VELVET WALLPAPER — same wall as the gallery page,
-     a lighter touch: barely-there damask lattice, sheen, vignette. */
+  /* GOLD & PURPLE VELVET STRIPE WALLPAPER — the same striped
+     salon wall as the gallery page, a lighter touch on the
+     sheen and vignette. */
   body {
     min-height: 100vh;
     margin: 0;
@@ -34,12 +35,9 @@
     background-image:
       linear-gradient(100deg, rgba(255,255,255,.04) 0%, rgba(255,255,255,0) 34%, rgba(0,0,0,.06) 72%, rgba(0,0,0,.13) 100%),
       radial-gradient(ellipse 130% 95% at 50% 36%, rgba(0,0,0,0) 52%, rgba(14,3,30,.34) 100%),
-      radial-gradient(ellipse at 50% 50%, rgba(240,217,158,.04) 0%, rgba(240,217,158,0) 66%),
-      radial-gradient(circle at 50% 50%, rgba(240,217,158,.05) 0 1.6px, rgba(240,217,158,0) 3.2px),
-      radial-gradient(circle at 50% 50%, rgba(10,2,22,.12) 0 1.8px, rgba(10,2,22,0) 3.6px),
-      radial-gradient(circle at 50% 50%, rgba(10,2,22,.12) 0 1.8px, rgba(10,2,22,0) 3.6px);
-    background-size: auto, auto, 56px 56px, 56px 56px, 56px 56px, 56px 56px;
-    background-position: 0 0, 0 0, 28px 28px, 0 0, 28px 0, 0 28px;
+      repeating-linear-gradient(90deg,
+        #2c1749 0px, #452a70 32px, #2c1749 64px,
+        #63501f 64px, #8a6a2e 96px, #63501f 128px);
     font-family: Georgia, "Times New Roman", serif;
   }
 
