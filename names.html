@@ -151,6 +151,25 @@
   .hearted .queen-name {
     color: var(--gold-light);
   }
+
+  /* Kooky ransom-note chorus: every name shouts in caps, and the
+     names cycle through six system typefaces down the list (the
+     face-N class is assigned in the row-building script below).
+     No webfonts — every stack renders from fonts already on the
+     visitor's device. Sizes are nudged per face so the visual
+     weight stays even (Courier and Palatino run small, Impact
+     runs big). State still travels by color, never by face:
+     hearted names turn gold in every typeface. */
+  .queen-name {
+    text-transform: uppercase;
+  }
+
+  .face-0 { font-family: Georgia, "Times New Roman", serif; }
+  .face-1 { font-family: "Courier New", Courier, monospace; font-size: 17.5px; font-weight: bold; }
+  .face-2 { font-family: Impact, "Arial Black", "Arial Narrow Bold", sans-serif; font-size: 16px; }
+  .face-3 { font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive; }
+  .face-4 { font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-size: 17px; }
+  .face-5 { font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; font-size: 16px; }
 </style>
 </head>
 <body>
@@ -222,7 +241,7 @@
     number.textContent = (index + 1) + ".";
 
     var name = document.createElement("span");
-    name.className = "queen-name";
+    name.className = "queen-name face-" + (index % 6);
     name.textContent = item.title;
 
     link.appendChild(slot);
