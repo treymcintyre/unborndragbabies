@@ -533,7 +533,7 @@ const galleryItems = [
   },
    {
     image: "images/DeweyGlow.gif",
-    title: "DeweyGlow"
+    title: "Dewey Glow"
   },
    {
     image: "images/LindsayLoafpan.gif",
