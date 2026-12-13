@@ -1082,4 +1082,8 @@ const galleryItems = [
     image: "images/RuthBaderChinswhiskers.gif",
     title: "Ruth Bader Chinswhiskers"
   }, 
+  {
+    image: "images/Trepidation.gif",
+    title: "Trepidation"
+  }, 
 ];
