@@ -308,12 +308,14 @@
     if (!submitted) return;
     submitted = false;
     form.hidden = true;
+    form.style.display = 'none';
     thanks.hidden = false;
   });
   document.getElementById('submit-another').addEventListener('click', function () {
     form.reset();
     thanks.hidden = true;
     form.hidden = false;
+    form.style.display = '';
     form.querySelector('input').focus();
   });
 </script>
