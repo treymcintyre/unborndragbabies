@@ -242,6 +242,14 @@
     transform: translateY(1px);
   }
 
+  .form-error {
+    margin: 16px 0 0;
+    color: #e89a9a;
+    font-size: 15.5px;
+    font-style: italic;
+    text-align: center;
+  }
+
   .thanks {
     text-align: center;
   }
@@ -287,36 +295,69 @@
   <p class="invite">Dream up a name — if she makes us scream, she might just get born.</p>
 
   <div class="form-panel">
-    <form class="baby-form" id="baby-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdTRHhtquZ3H1K7nqB2ygGz-pcI94EWx7rq68kOiXhfMF8zjw/formResponse" method="post" target="hidden_iframe">
-      <input type="text" name="entry.1030077557" placeholder="Her name…" required autocomplete="off">
-      <button type="submit">Submit</button>
+    <form class="baby-form" id="baby-form">
+      <input type="text" id="baby-name" placeholder="Her name…" required autocomplete="off">
+      <button type="submit" id="submit-btn">Submit</button>
     </form>
+    <p class="form-error" id="form-error" hidden>That didn't go through — please try again.</p>
     <div class="thanks" id="thanks" hidden>
       <h2>✦ She's in the running ✦</h2>
       <p>If she makes us scream, she might just get born.</p>
       <a id="submit-another">Submit another</a>
     </div>
-    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none" title="" aria-hidden="true"></iframe>
   </div>
 </main>
 <script>
-  var submitted = false;
   var form = document.getElementById('baby-form');
+  var input = document.getElementById('baby-name');
+  var button = document.getElementById('submit-btn');
   var thanks = document.getElementById('thanks');
-  form.addEventListener('submit', function () { submitted = true; });
-  document.getElementById('hidden_iframe').addEventListener('load', function () {
-    if (!submitted) return;
-    submitted = false;
-    form.hidden = true;
-    form.style.display = 'none';
-    thanks.hidden = false;
+  var errorMsg = document.getElementById('form-error');
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var name = input.value.trim();
+    if (!name) return;
+    errorMsg.hidden = true;
+    button.disabled = true;
+    button.textContent = 'Sending\u2026';
+    fetch('https://formsubmit.co/ajax/trey@treymcintyre.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: name,
+        _subject: 'New unborn drag baby: ' + name,
+        _template: 'table',
+        _captcha: 'false'
+      })
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (response.ok && data && (data.success === 'true' || data.success === true)) {
+          form.hidden = true;
+          form.style.display = 'none';
+          thanks.hidden = false;
+        } else {
+          errorMsg.hidden = false;
+        }
+      });
+    }).catch(function () {
+      errorMsg.hidden = false;
+    }).then(function () {
+      button.disabled = false;
+      button.textContent = 'Submit';
+    });
   });
+
   document.getElementById('submit-another').addEventListener('click', function () {
     form.reset();
+    errorMsg.hidden = true;
     thanks.hidden = true;
     form.hidden = false;
     form.style.display = '';
-    form.querySelector('input').focus();
+    input.focus();
   });
 </script>
 </body>
