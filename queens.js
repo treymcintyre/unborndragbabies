@@ -1090,4 +1090,8 @@ const galleryItems = [
     image: "images/SojournerWaitlist.gif",
     title: "Sojourner Waitlist"
   }, 
+  {
+    image: "images/ReginaWeina.gif",
+    title: "Regina Weina"
+  }, 
 ];
