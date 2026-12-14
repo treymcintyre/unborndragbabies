@@ -184,32 +184,96 @@
     border: 1px solid var(--gold);
     border-radius: 3px;
     box-shadow: 0 2px 8px rgba(0,0,0,.35);
-    padding: 18px;
+    padding: 26px 22px;
   }
 
-  .form-panel iframe {
-    display: block;
-    width: 100%;
-    height: 900px;
-    border: 0;
-    background: #fff;
+  .baby-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
   }
 
-  .form-fallback {
-    margin: 16px 0 0;
+  .baby-form input[type="text"] {
+    flex: 1 1 320px;
+    max-width: 520px;
+    padding: 14px 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    color: var(--text);
+    background: rgba(255,255,255,.07);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    outline: none;
+  }
+
+  .baby-form input[type="text"]::placeholder {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .baby-form input[type="text"]:focus {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 0 2px rgba(217,182,109,.35);
+  }
+
+  .baby-form button {
+    padding: 14px 30px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    background: var(--purple);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.35);
+    cursor: pointer;
+  }
+
+  .baby-form button:hover,
+  .baby-form button:focus-visible {
+    background: var(--purple-deep);
+    border-color: var(--gold-light);
+  }
+
+  .baby-form button:active {
+    transform: translateY(1px);
+  }
+
+  .thanks {
     text-align: center;
-    font-size: 14.5px;
   }
 
-  .form-fallback a {
+  .thanks h2 {
+    margin: 4px 0 8px;
+    color: var(--gold-light);
+    font-size: clamp(24px, 5vw, 34px);
+    font-weight: normal;
+    letter-spacing: .04em;
+  }
+
+  .thanks p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 16.5px;
+    font-style: italic;
+  }
+
+  .thanks a {
     color: var(--gold);
+    font-size: 14px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
     text-decoration: none;
     border-bottom: 1px solid rgba(217,182,109,.5);
     padding-bottom: 2px;
+    cursor: pointer;
   }
 
-  .form-fallback a:hover,
-  .form-fallback a:focus-visible {
+  .thanks a:hover,
+  .thanks a:focus-visible {
     color: var(--gold-light);
     border-bottom-color: var(--gold-light);
   }
@@ -223,9 +287,35 @@
   <p class="invite">Dream up a name — if she makes us scream, she might just get born.</p>
 
   <div class="form-panel">
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdTRHhtquZ3H1K7nqB2ygGz-pcI94EWx7rq68kOiXhfMF8zjw/viewform?embedded=true" title="Submit your own unborn drag baby" loading="lazy">Loading…</iframe>
+    <form class="baby-form" id="baby-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdTRHhtquZ3H1K7nqB2ygGz-pcI94EWx7rq68kOiXhfMF8zjw/formResponse" method="post" target="hidden_iframe">
+      <input type="text" name="entry.1030077557" placeholder="Her name…" required autocomplete="off">
+      <button type="submit">Submit</button>
+    </form>
+    <div class="thanks" id="thanks" hidden>
+      <h2>✦ She's in the running ✦</h2>
+      <p>If she makes us scream, she might just get born.</p>
+      <a id="submit-another">Submit another</a>
+    </div>
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none" title="" aria-hidden="true"></iframe>
   </div>
-  <p class="form-fallback"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdTRHhtquZ3H1K7nqB2ygGz-pcI94EWx7rq68kOiXhfMF8zjw/viewform" target="_blank" rel="noopener noreferrer">Open the form</a> if it doesn't load above.</p>
 </main>
+<script>
+  var submitted = false;
+  var form = document.getElementById('baby-form');
+  var thanks = document.getElementById('thanks');
+  form.addEventListener('submit', function () { submitted = true; });
+  document.getElementById('hidden_iframe').addEventListener('load', function () {
+    if (!submitted) return;
+    submitted = false;
+    form.hidden = true;
+    thanks.hidden = false;
+  });
+  document.getElementById('submit-another').addEventListener('click', function () {
+    form.reset();
+    thanks.hidden = true;
+    form.hidden = false;
+    form.querySelector('input').focus();
+  });
+</script>
 </body>
 </html>
