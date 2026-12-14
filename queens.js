@@ -1086,4 +1086,8 @@ const galleryItems = [
     image: "images/Trepidation.gif",
     title: "Trepidation"
   }, 
+  {
+    image: "images/SojournerWaitlist.gif",
+    title: "Sojourner Waitlist"
+  }, 
 ];
