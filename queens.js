@@ -32,7 +32,7 @@ const galleryItems = [
     title: "Sharon Von Bathroom"
   },
   {
-    image: "images/Hartigay.png",
+    image: "images/Hartigay.gif",
     title: "Hartigay"
   },
    {
