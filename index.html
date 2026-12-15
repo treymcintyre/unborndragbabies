@@ -249,29 +249,46 @@
       text-shadow: 0 1px 3px rgba(120, 10, 60, .55);
     }
 
-    /* FAN SUBMISSION BANNER — a deep-purple band with gold
-       lettering spanning the full width of the frame near its
-       bottom, shown only for queens whose queens.js entry carries
-       fanSubmission: true. Sits above the frame overlay; never
-       intercepts taps. */
+    /* FAN SUBMISSION SASH — an emerald-green velvet sash draped
+       across the bottom of the photo itself, above the name
+       plaque, shown only for queens whose queens.js entry carries
+       fanSubmission: true. The velvet is pure CSS: layered
+       gradients fake the fold shading, the swagged drape and the
+       fabric sheen over a rich emerald base. Sits above the frame
+       overlay; never intercepts taps. */
 
     .fan-banner {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 5%;
+      bottom: 16%;
       z-index: 4;
-      padding: .5em 0;
-      background: var(--purple-deep);
+      padding: .62em 0;
+      background-color: #07572c;
+      background-image:
+        linear-gradient(100deg, rgba(255,255,255,0) 32%, rgba(255,255,255,.14) 46%, rgba(255,255,255,0) 62%),
+        radial-gradient(ellipse 22% 120% at 8% -20%, rgba(255,255,255,.16), rgba(255,255,255,0) 55%),
+        radial-gradient(ellipse 22% 120% at 30% -20%, rgba(255,255,255,.13), rgba(255,255,255,0) 55%),
+        radial-gradient(ellipse 22% 120% at 52% -20%, rgba(255,255,255,.16), rgba(255,255,255,0) 55%),
+        radial-gradient(ellipse 22% 120% at 74% -20%, rgba(255,255,255,.13), rgba(255,255,255,0) 55%),
+        radial-gradient(ellipse 22% 120% at 96% -20%, rgba(255,255,255,.16), rgba(255,255,255,0) 55%),
+        radial-gradient(ellipse 20% 90% at 19% 130%, rgba(0,0,0,.38), rgba(0,0,0,0) 60%),
+        radial-gradient(ellipse 20% 90% at 41% 130%, rgba(0,0,0,.38), rgba(0,0,0,0) 60%),
+        radial-gradient(ellipse 20% 90% at 63% 130%, rgba(0,0,0,.38), rgba(0,0,0,0) 60%),
+        radial-gradient(ellipse 20% 90% at 85% 130%, rgba(0,0,0,.38), rgba(0,0,0,0) 60%),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.26) 0, rgba(0,0,0,0) 14px, rgba(255,255,255,.09) 30px, rgba(0,0,0,0) 46px, rgba(0,0,0,.26) 62px),
+        linear-gradient(180deg, #127a41 0%, #0a5c2d 45%, #06401f 100%);
       border-top: 2px solid var(--gold);
       border-bottom: 2px solid var(--gold);
-      color: var(--gold);
+      box-shadow: 0 5px 10px rgba(8,1,20,.40), inset 0 2px 3px rgba(255,255,255,.22), inset 0 -7px 12px rgba(0,0,0,.45);
+      color: var(--gold-light);
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(11px, 2.6vw, 20px);
       font-weight: bold;
       letter-spacing: .22em;
       text-transform: uppercase;
       text-align: center;
+      text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 0 12px rgba(0,0,0,.25);
       pointer-events: none;
     }
 
@@ -786,6 +803,18 @@
 
     body.wide-mode main {
       width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Center the photo vertically in the viewport: the gallery
+       section's auto margins soak up the empty space equally
+       above and below the edge-to-edge image. */
+    body.wide-mode #gallery {
+      margin-top: auto;
+      margin-bottom: auto;
     }
 
     body.wide-mode .gallery {
