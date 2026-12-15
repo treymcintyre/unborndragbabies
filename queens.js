@@ -33,7 +33,8 @@ const galleryItems = [
   },
   {
     image: "images/Hartigay.gif",
-    title: "Hartigay"
+    title: "Hartigay",
+    fanSubmission: true
   },
    {
     image: "images/SharonGoodtimes.gif",
