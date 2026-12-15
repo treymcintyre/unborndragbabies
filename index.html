@@ -249,51 +249,33 @@
       text-shadow: 0 1px 3px rgba(120, 10, 60, .55);
     }
 
-    /* FAN SUBMISSION SASH — an emerald-green velvet sash draped
-       across the bottom of the photo itself, above the name
-       plaque, shown only for queens whose queens.js entry carries
-       fanSubmission: true. The velvet is pure CSS: layered
-       gradients fake the fold shading, the swagged drape and the
-       fabric sheen over a rich emerald base. Sits above the frame
-       overlay; never intercepts taps. */
+    /* FAN SUBMISSION SASH — a realistic emerald velvet draped
+       sash (a transparent PNG graphic, images/fan-sash.png, with
+       the lettering typeset into it), draped across the bottom of
+       the photo, above the name plaque, shown only for queens
+       whose queens.js entry carries fanSubmission: true. It is
+       wider than the portrait opening (~114% of the photo's
+       width), so the drape spills over the gold frame border on
+       both sides; it sits above the frame overlay and never
+       intercepts taps. */
 
     .fan-banner {
       position: absolute;
-      left: 0;
-      right: 0;
+      left: 50.3%;
       bottom: 16%;
+      width: 69.6%;
+      transform: translateX(-50%);
       z-index: 4;
-      padding: .62em 0;
-      background-color: #07572c;
-      background-image:
-        linear-gradient(100deg, rgba(255,255,255,0) 32%, rgba(255,255,255,.14) 46%, rgba(255,255,255,0) 62%),
-        radial-gradient(ellipse 22% 120% at 8% -20%, rgba(255,255,255,.16), rgba(255,255,255,0) 55%),
-        radial-gradient(ellipse 22% 120% at 30% -20%, rgba(255,255,255,.13), rgba(255,255,255,0) 55%),
-        radial-gradient(ellipse 22% 120% at 52% -20%, rgba(255,255,255,.16), rgba(255,255,255,0) 55%),
-        radial-gradient(ellipse 22% 120% at 74% -20%, rgba(255,255,255,.13), rgba(255,255,255,0) 55%),
-        radial-gradient(ellipse 22% 120% at 96% -20%, rgba(255,255,255,.16), rgba(255,255,255,0) 55%),
-        radial-gradient(ellipse 20% 90% at 19% 130%, rgba(0,0,0,.38), rgba(0,0,0,0) 60%),
-        radial-gradient(ellipse 20% 90% at 41% 130%, rgba(0,0,0,.38), rgba(0,0,0,0) 60%),
-        radial-gradient(ellipse 20% 90% at 63% 130%, rgba(0,0,0,.38), rgba(0,0,0,0) 60%),
-        radial-gradient(ellipse 20% 90% at 85% 130%, rgba(0,0,0,.38), rgba(0,0,0,0) 60%),
-        repeating-linear-gradient(90deg, rgba(0,0,0,.26) 0, rgba(0,0,0,0) 14px, rgba(255,255,255,.09) 30px, rgba(0,0,0,0) 46px, rgba(0,0,0,.26) 62px),
-        linear-gradient(180deg, #127a41 0%, #0a5c2d 45%, #06401f 100%);
-      border-top: 2px solid var(--gold);
-      border-bottom: 2px solid var(--gold);
-      box-shadow: 0 5px 10px rgba(8,1,20,.40), inset 0 2px 3px rgba(255,255,255,.22), inset 0 -7px 12px rgba(0,0,0,.45);
-      color: var(--gold-light);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(11px, 2.6vw, 20px);
-      font-weight: bold;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      text-align: center;
-      text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 0 12px rgba(0,0,0,.25);
       pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(8, 1, 20, .35));
     }
 
-    .fan-banner[hidden] {
-      display: none;
+    /* In wide mode the photo fills the whole frame, so the sash
+       matches the photo's width exactly — no spill past the
+       viewport edge, no sideways scrolling. */
+    body.wide-mode .fan-banner {
+      left: 50%;
+      width: 100%;
     }
 
     /* FLOATING HEART BURST — feedback for a heart tap */
@@ -937,7 +919,7 @@
               <span class="heart-count" id="heartCount"></span>
             </div>
 
-            <div class="fan-banner" id="fanBanner" aria-hidden="true" hidden>✦ Fan Submission ✦</div>
+            <img class="fan-banner" id="fanBanner" src="images/fan-sash.png" alt="" aria-hidden="true" hidden>
 
             <div class="wide-name" id="wideName" aria-hidden="true"></div>
 
