@@ -693,6 +693,147 @@
       }
     }
 
+    /* WIDE VIEW TOGGLE — styled like the All the Queens button.
+       In wide mode its wrapper becomes a fixed pill at the bottom
+       of the screen so the way back to the framed view is always
+       reachable. */
+
+    .wide-toggle-wrap {
+      margin: 12px 0 0;
+      text-align: center;
+    }
+
+    .wide-toggle {
+      display: inline-block;
+      padding: 10px 22px;
+      color: var(--gold-light);
+      background: var(--purple-deep);
+      border: 1px solid var(--gold);
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.35);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .wide-toggle:hover,
+    .wide-toggle:focus-visible {
+      color: var(--gold-light);
+      background: var(--purple);
+      border-color: var(--gold-light);
+    }
+
+    .wide-toggle:active {
+      background: var(--purple);
+      box-shadow: 0 1px 3px rgba(0,0,0,.35);
+      transform: translateY(1px);
+    }
+
+    /* WIDE-NAME CAPTION — the queen's name in wide mode, a small
+       gold pill overlaid at the top of the photo. Only displayed
+       while body.wide-mode is on. */
+
+    .wide-name {
+      display: none;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      max-width: 86%;
+      padding: 4px 14px;
+      background: rgba(53,22,80,.72);
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    /* WIDE MODE — the ornate frame, plaque and page chrome step
+       aside and the photo itself fills the screen width (100vw,
+       4:5 kept). Pure CSS class on body — no Fullscreen API, so
+       iPhone Safari is fine. Swipe, double-tap hearts, the heart
+       badge, the loading panel and the fan banner all keep
+       working because they live inside .image-frame. */
+
+    body.wide-mode {
+      padding: 0;
+    }
+
+    body.wide-mode .site-header,
+    body.wide-mode .nav-button,
+    body.wide-mode .frame-overlay,
+    body.wide-mode .name-plaque,
+    body.wide-mode .all-queens-link,
+    body.wide-mode .skip-control,
+    body.wide-mode figcaption,
+    body.wide-mode .counter,
+    body.wide-mode .submit-link,
+    body.wide-mode .donation-banner {
+      display: none;
+    }
+
+    body.wide-mode main {
+      width: 100%;
+    }
+
+    body.wide-mode .gallery {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    body.wide-mode .artwork {
+      width: min(100%, 80vh);
+      max-width: none;
+    }
+
+    body.wide-mode .image-frame {
+      filter: none;
+    }
+
+    body.wide-mode .image-frame #galleryImage {
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    body.wide-mode .loading-panel {
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    body.wide-mode .heart-badge {
+      left: 93%;
+      top: 5.5%;
+    }
+
+    body.wide-mode .wide-name {
+      display: block;
+    }
+
+    body.wide-mode .wide-toggle-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 20;
+      margin: 0;
+    }
+
     [hidden] {
       display: none !important;
     }
@@ -769,6 +910,8 @@
 
             <div class="fan-banner" id="fanBanner" aria-hidden="true" hidden>✦ Fan Submission ✦</div>
 
+            <div class="wide-name" id="wideName" aria-hidden="true"></div>
+
           </div>
 
           <p class="all-queens-link"><a href="names.html">✦ All the Queens ✦</a></p>
@@ -784,6 +927,8 @@
             >
             <button type="button" id="skipGo">Go</button>
           </div>
+
+          <p class="wide-toggle-wrap"><button class="wide-toggle" id="wideToggle" type="button">⛶ Wide</button></p>
 
           <figcaption>
             <p

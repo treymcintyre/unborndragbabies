@@ -25,6 +25,25 @@ function updateFanBanner() {
   fanBanner.hidden = !(item && item.fanSubmission);
 }
 
+// --- Wide view toggle ---
+// Wide mode is a body class only (no Fullscreen API — iPhone
+// Safari doesn't support it for elements). Per-session view
+// preference: nothing is stored, so a fresh load always starts
+// in the framed view, on whichever queen the URL asked for.
+const wideToggle = document.getElementById("wideToggle");
+const wideNameElement = document.getElementById("wideName");
+
+function updateWideName() {
+  const item = galleryItems[currentIndex];
+  wideNameElement.textContent = item ? item.title : "";
+}
+
+wideToggle.addEventListener("click", () => {
+  const wide = document.body.classList.toggle("wide-mode");
+  wideToggle.textContent = wide ? "✦ Framed ✦" : "⛶ Wide";
+  if (!wide) fitTitle(); // re-fit the plaque for the framed view
+});
+
 let currentIndex = 0;
 
 // Deep link: index.html?q=261 starts the slideshow on that queen
@@ -105,6 +124,7 @@ function showImage() {
   counterElement.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
   updateHearts();
   updateFanBanner();
+  updateWideName();
   markViewed(currentIndex);
 
   previousButton.disabled = galleryItems.length < 2;
@@ -177,6 +197,7 @@ function navigateTo(targetIndex, direction) {
     counterElement.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
     updateHearts();
     updateFanBanner();
+    updateWideName();
   markViewed(currentIndex);
     fitTitle();
 
