@@ -249,6 +249,36 @@
       text-shadow: 0 1px 3px rgba(120, 10, 60, .55);
     }
 
+    /* FAN SUBMISSION BANNER — a deep-purple band with gold
+       lettering spanning the full width of the frame near its
+       bottom, shown only for queens whose queens.js entry carries
+       fanSubmission: true. Sits above the frame overlay; never
+       intercepts taps. */
+
+    .fan-banner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 5%;
+      z-index: 4;
+      padding: .5em 0;
+      background: var(--purple-deep);
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(11px, 2.6vw, 20px);
+      font-weight: bold;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .fan-banner[hidden] {
+      display: none;
+    }
+
     /* FLOATING HEART BURST — feedback for a heart tap */
 
     .heart-burst {
@@ -736,6 +766,8 @@
               <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28.5C7.5 21.5 0 16.3 0 9.6 0 4.3 3.9.5 8.6.5c3 0 5.8 1.6 7.4 4.2C17.6 2.1 20.4.5 23.4.5 28.1.5 32 4.3 32 9.6c0 6.7-7.5 11.9-16 18.9z"/></svg>
               <span class="heart-count" id="heartCount"></span>
             </div>
+
+            <div class="fan-banner" id="fanBanner" aria-hidden="true" hidden>✦ Fan Submission ✦</div>
 
           </div>
 

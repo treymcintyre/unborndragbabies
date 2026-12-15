@@ -1100,6 +1100,7 @@ const galleryItems = [
   }, 
   {
     image: "images/FlobbyBae.gif",
-    title: "Flobby Bae"
+    title: "Flobby Bae",
+    fanSubmission: true
   }, 
 ];

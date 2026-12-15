@@ -14,6 +14,16 @@ const previousButton = document.getElementById("previous");
 const nextButton = document.getElementById("next");
 const skipInput = document.getElementById("skipInput");
 const skipGoButton = document.getElementById("skipGo");
+const fanBanner = document.getElementById("fanBanner");
+
+// The fan-submission banner shows only for a queen whose entry
+// carries fanSubmission: true. Called at the same moments the
+// plaque, counter and heart badge update, so it never disagrees
+// with the slide on screen.
+function updateFanBanner() {
+  const item = galleryItems[currentIndex];
+  fanBanner.hidden = !(item && item.fanSubmission);
+}
 
 let currentIndex = 0;
 
@@ -94,6 +104,7 @@ function showImage() {
   descriptionElement.textContent = item.description || "";
   counterElement.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
   updateHearts();
+  updateFanBanner();
   markViewed(currentIndex);
 
   previousButton.disabled = galleryItems.length < 2;
@@ -165,6 +176,7 @@ function navigateTo(targetIndex, direction) {
     descriptionElement.textContent = item.description || "";
     counterElement.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
     updateHearts();
+    updateFanBanner();
   markViewed(currentIndex);
     fitTitle();
 
