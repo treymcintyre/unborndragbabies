@@ -1104,4 +1104,9 @@ const galleryItems = [
     title: "Flobby Bae",
     fanSubmission: true
   }, 
+  {
+    image: "images/AnitaHolottamouf.gif",
+    title: "Anita Holottamouf",
+    fanSubmission: true
+  }, 
 ];
