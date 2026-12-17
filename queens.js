@@ -1114,4 +1114,9 @@ const galleryItems = [
     title: "Noma Mes",
     fanSubmission: true
   }, 
+  {
+    image: "images/BonneJenetRamsey.gif",
+    title: "Bonne Jénet Ramsey",
+    fanSubmission: true
+  }, 
 ];
