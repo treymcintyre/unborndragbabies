@@ -1119,4 +1119,8 @@ const galleryItems = [
     title: "Bonne Jénet Ramsey",
     fanSubmission: true
   }, 
+  {
+    image: "images/CherNoble.gif",
+    title: "Cher Noble"
+  }, 
 ];
