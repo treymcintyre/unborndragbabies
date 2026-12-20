@@ -1123,4 +1123,9 @@ const galleryItems = [
     image: "images/CherNoble.gif",
     title: "Cher Noble"
   }, 
+  {
+    image: "images/GenomaCousins.gif",
+    title: "Genoma Cousins",
+    fanSubmission: true
+  }, 
 ];
