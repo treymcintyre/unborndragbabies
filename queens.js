@@ -477,10 +477,6 @@ const galleryItems = [
     title: "Disney Parkes"
   },
     {
-    image: "images/DustyPeoples.gif",
-    title: "Dusty Peoples"
-  },
-    {
     image: "images/HughJacksident.gif",
     title: "Hugh Jacksident"
   },
