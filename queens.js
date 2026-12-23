@@ -1124,4 +1124,8 @@ const galleryItems = [
     title: "Genoma Cousins",
     fanSubmission: true
   }, 
+  {
+    image: "images/MaryKwanzaa.gif",
+    title: "Mary Kwanzaa"
+  }, 
 ];
