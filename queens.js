@@ -1128,4 +1128,9 @@ const galleryItems = [
     image: "images/MaryKwanzaa.gif",
     title: "Mary Kwanzaa"
   }, 
+  {
+    image: "images/BerthaChrist.gif",
+    title: "Bertha Christ",
+    fanSubmission: true
+  }, 
 ];
