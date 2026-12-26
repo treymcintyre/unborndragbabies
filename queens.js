@@ -1133,4 +1133,9 @@ const galleryItems = [
     title: "Bertha Christ",
     fanSubmission: true
   }, 
+  {
+    image: "images/KeshaKohld.gif",
+    title: "Kesha Kohld",
+    fanSubmission: true
+  }, 
 ];
