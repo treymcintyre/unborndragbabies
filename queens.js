@@ -1142,4 +1142,8 @@ const galleryItems = [
     image: "images/AlabamaCaviar.gif",
     title: "Alabama Caviar"
   }, 
+  {
+    image: "images/AugustaWynd.gif",
+    title: "Augusta Wynd"
+  }, 
 ];
