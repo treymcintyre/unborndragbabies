@@ -1146,4 +1146,8 @@ const galleryItems = [
     image: "images/AugustaWynd.gif",
     title: "Augusta Wynd"
   }, 
+  {
+    image: "images/WillieNilly.gif",
+    title: "Willie Nilly"
+  }, 
 ];
