@@ -105,7 +105,7 @@ const galleryItems = [
     title: "Carmen Enemy"
   },
   {
-    image: "images/ZaminaEvidence.png",
+    image: "images/ZaminaEvidence.gif",
     title: "Zamina Evidence"
   },
   {
